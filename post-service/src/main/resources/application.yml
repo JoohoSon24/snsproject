@@ -5,8 +5,32 @@ spring:
   application:
     name: post-service
 
+  datasource:
+    url: jdbc:postgresql://localhost:5432/post_db
+    username: ${SNS_DB_USERNAME}
+    password: ${SNS_DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 10
+      connection-timeout: 3000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+  jpa:
+    hibernate:
+      ddl-auto: create
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
 management:
   endpoints:
     web:
       exposure:
-        include: health, info
+        include: health, info, metrics
+
+jwt:
+  secret: ${SNS_JWT_SECRET}
+  expiration: 86400000

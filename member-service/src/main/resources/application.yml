@@ -5,8 +5,33 @@ spring:
   application:
     name: member-service
 
+  datasource:
+    url: jdbc:postgresql://localhost:5432/member_db
+    username: ${SNS_DB_USERNAME}
+    password: ${SNS_DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 10
+      connection-timeout: 3000
+      idle-timeout: 600000       # 10분
+      max-lifetime: 1800000      # 30분
+
+  jpa:
+    hibernate:
+      ddl-auto: create           # Phase 1 개발 중에만. 안정화 후 validate로 변경
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
 management:
   endpoints:
     web:
       exposure:
-        include: health, info
+        include: health, info, metrics
+
+# 운영 시에는 환경변수로 주입 (SPRING_JWT_SECRET 등)
+jwt:
+  secret: ${SNS_JWT_SECRET}
+  expiration: 86400000           # 24시간 (ms)
